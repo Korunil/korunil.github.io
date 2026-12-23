@@ -25,9 +25,9 @@
 <main id="main">
 <div class="wrap title"><h1>I build AI for safety-critical systems and test whether it deserves trust.</h1></div>
 <figure class="traffic" aria-label="Interactive drawing of ship traffic">
-<svg id="sea"><g id="lanes" fill="none" stroke="var(--water)" stroke-width="1" opacity=".26"></g><g id="fleet"></g><path id="mine" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><path id="odd" fill="none" stroke="var(--mark)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g id="links"></g><circle id="ping" fill="none" stroke="var(--mark)" stroke-width="1.6"/><path id="own" d="M13 0Q7-4.4 2-4.4H-12V4.4H2Q7 4.4 13 0Z" fill="currentColor" stroke="var(--paper)" stroke-width="1.5"/>
+<svg id="sea"><g id="lanes" fill="none" stroke="var(--water)" stroke-width="1" opacity=".26"></g><g id="fleet" style="color:var(--water)"></g><path id="mine" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/><path id="odd" fill="none" stroke="var(--mark)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle id="ping" fill="none" stroke="var(--mark)" stroke-width="1.6"/><g id="own"></g>
 <g id="grip" style="outline:none" role="slider" tabindex="0" aria-label="Move this ship’s route" aria-orientation="vertical" aria-valuemin="-50" aria-valuemax="60"><circle r="28" fill="transparent"/><circle class="ring" r="11" fill="var(--paper)" stroke="currentColor" stroke-width="2.2"/><path d="M-4-1.8L0-5.6 4-1.8M-4 1.8L0 5.6 4 1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></g></svg>
-<figcaption class="wrap"><p id="say" role="status"></p><p>Drag the handle to bring this ship’s route back into the traffic. The thin lines join it to its five nearest neighbours. My model NAVISIGHT works on this idea: learn how ships normally move, then notice the one that doesn’t. This traffic is synthetic and the check runs in your browser.</p><p></p><p><button id="hold" type="button" hidden style="font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em">Pause the ships</button></p></figcaption>
+<figcaption class="wrap"><p id="say" role="status"></p><p>A ship that leaves the usual route gets flagged. Drag the handle to bring this one back. My model NAVISIGHT works on this idea: learn how ships normally move, then notice the one that doesn’t. This traffic is synthetic and the check runs in your browser.</p><p></p><p><button id="hold" type="button" hidden style="font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em">Pause the ships</button></p></figcaption>
 </figure>
 <section class="sec"><h2>Who I am</h2><div class="flow">
 <p>I’m an applied AI researcher, and a Senior Surveyor in R&amp;D at the Indian Register of Shipping. I design models. I also work where safety rules get written, and where someone has to decide whether a system can be relied on.</p><p class="acts"><a href="about/">More about me</a><a href="docs/CV.pdf">CV (PDF)</a></p>
@@ -51,6 +51,6 @@
 </div></section>
 </main>
 <footer><div class="wrap"><span>AK Lab, my personal research lab. Mumbai.</span><span class="links"><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span></div></footer>
-<script src="js/traffic.js?v=322f25bd"></script>
+<script src="js/traffic.js?v=0afaddad"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 /* Synthetic ships sailing seventy synthetic tracks, and one route you can move.
    Each point on your track is compared with its five nearest neighbours in the traffic,
    by position and by heading. Points beyond the 99.5th percentile of normal traffic turn magenta.
-   The dark ship sails your route, joined by thin lines to the five ships nearest to it.
-   It turns magenta where its route is flagged. Motion stops off screen, on Pause, and for
+   The dark ship sails your route and
+   turns magenta where its route is flagged. Motion stops off screen, on Pause, and for
    visitors who ask for reduced motion.
    This sketches the idea behind NAVISIGHT; it is not the NAVISIGHT model. */
 (function(){
@@ -47,44 +47,45 @@
   }
   function set(v){var y=base[Math.round(at*(N-1))];pull=Math.max(.07-y,Math.min(.93-y,v));draw();}
   /* ---- ships ---- */
-  var fleet=document.getElementById('fleet'),links=document.getElementById('links'),own=document.getElementById('own'),
+  var fleet=document.getElementById('fleet'),own=document.getElementById('own'),
       ping=document.getElementById('ping'),btn=document.getElementById('hold'),ships=[],me=.3,was=false,pinged=-9,
       still=matchMedia('(prefers-reduced-motion:reduce)'),paused=still.matches,seen=true,frame=0,last=0,clock=0;
   function el(n,at,to){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);to.appendChild(e);return e;}
-  function hull(l,w){return 'M'+l/2+' 0Q'+l*.28+' '+-w/2+' '+l*.08+' '+-w/2+'H'+-l/2+'V'+w/2+'H'+l*.08+'Q'+l*.28+' '+w/2+' '+l/2+' 0Z';}
+  // a ship seen from above: tapered stern, pointed bow, bridge aft, then hatches or a tanker's deck pipe
+  function ship(l,kind,to){
+    var w=l*.235,h=l/2,g=el('g',{},to),ink={fill:'var(--paper)'};
+    el('path',{d:'M'+h+' 0C'+h*.86+' '+-w*.3+' '+h*.68+' '+-w/2+' '+h*.42+' '+-w/2+'H'+-h*.86+'Q'+-h+' '+-w/2+' '+-h+' '+-w*.28+'V'+w*.28+'Q'+-h+' '+w/2+' '+-h*.86+' '+w/2+'H'+h*.42+'C'+h*.68+' '+w/2+' '+h*.86+' '+w*.3+' '+h+' 0Z',fill:'currentColor',stroke:'var(--paper)','stroke-width':1.4,'paint-order':'stroke'},g);
+    el('rect',{x:-h*.8,y:-w*.29,width:l*.085,height:w*.58,rx:.6,fill:'var(--paper)'},g);
+    if(kind===0)for(var k=0;k<4;k++)el('rect',{x:-h*.5+k*l*.15,y:-w*.27,width:l*.11,height:w*.54,fill:'var(--paper)',opacity:.55},g);
+    if(kind===1)el('rect',{x:-h*.46,y:-w*.07,width:l*.56,height:w*.14,fill:'var(--paper)',opacity:.6},g);
+    return g;
+  }
   function where(z,t){ // position and heading at any point along a track
     var f=Math.max(0,Math.min(N-1.001,t*(N-1))),i=Math.floor(f),u=f-i,a=slope(z,i),b=slope(z,i+1);
     return {x:t*W,y:(z[i]+(z[i+1]-z[i])*u)*H,a:Math.atan2((a+(b-a)*u)*H,W/(N-1))*57.2958};
   }
-  function trail(z,t,len){var s='';for(var k=0;k<=5;k++){var q=where(z,Math.max(0,t-len*k/5));s+=(k?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1);}return s;}
   function crew(){ // fewer ships on narrow screens
-    var n=W<600?20:W<1000?30:42;if(ships.length===n)return place();
-    fleet.textContent='';links.textContent='';ships=[];seed=77;
+    var n=W<600?9:W<1000?14:20;if(ships.length===n)return place();
+    fleet.textContent='';own.textContent='';ships=[];seed=77;
     for(var k=0;k<n;k++){
-      var l=9+rnd()*9,o={z:tracks[Math.floor(k*M/n)],t:((k*.618)%1)*1.06-.03,v:.017+.013*rnd()};
-      o.wake=el('path',{fill:'none',stroke:'var(--water)','stroke-width':1.8,opacity:.45,'stroke-linecap':'round'},fleet);
-      o.el=el('path',{d:hull(l,3.4+l*.1),fill:'var(--water)'},fleet);ships.push(o);}
-    for(k=0;k<5;k++)el('line',{stroke:'currentColor','stroke-width':1,opacity:.6},links);
+      var size=(W<600?20:28)+rnd()*(W<600?8:16),o={z:tracks[(k*29+11)%M],t:((k*.618)%1)*1.08-.04,v:.019+.005*rnd()};
+      o.el=ship(size,k%3,fleet);ships.push(o);}
+    ship(W<600?32:48,0,own);
     place();
   }
   function place(){
-    var m=where(route,me),i=Math.round(Math.max(0,Math.min(1,me))*(N-1)),hot=flag[i],near=[];
-    ships.forEach(function(o){var q=where(o.z,o.t);o.el.setAttribute('transform','translate('+q.x.toFixed(2)+' '+q.y.toFixed(2)+') rotate('+q.a.toFixed(2)+')');
-      o.wake.setAttribute('d',trail(o.z,o.t,o.v*1.1));q.d=Math.hypot(q.x-m.x,q.y-m.y);if(q.x>0&&q.x<W)near.push(q);});
-    near.sort(function(a,b){return a.d-b.d;});
-    for(var k=0;k<5;k++){var c=links.childNodes[k],q=near[k];if(!q)continue;
-      c.setAttribute('x1',m.x);c.setAttribute('y1',m.y);c.setAttribute('x2',q.x);c.setAttribute('y2',q.y);}
+    var m=where(route,me),i=Math.round(Math.max(0,Math.min(1,me))*(N-1)),hot=flag[i];
+    ships.forEach(function(o){var q=where(o.z,o.t);o.el.setAttribute('transform','translate('+q.x.toFixed(2)+' '+q.y.toFixed(2)+') rotate('+q.a.toFixed(2)+')');});
     own.setAttribute('transform','translate('+m.x.toFixed(2)+' '+m.y.toFixed(2)+') rotate('+m.a.toFixed(2)+')');
-    own.style.color=links.style.color=hot?'var(--mark)':'var(--ink)';
-    var edge=Math.min(1,Math.max(0,Math.min(me,1-me)/.04));links.style.opacity=edge;
+    own.style.color=hot?'var(--mark)':'var(--ink)';
     if(hot&&!was&&!paused)pinged=clock;was=hot; // one ring at the moment of the alarm
     var a=(clock-pinged)/1.3;ping.setAttribute('cx',m.x);ping.setAttribute('cy',m.y);
-    ping.setAttribute('r',a<1?8+34*a:0);ping.style.opacity=a<1?1-a:0;
+    ping.setAttribute('r',a<1?26+34*a:0);ping.style.opacity=a<1?1-a:0;
   }
   function tick(now){
     var dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
-    ships.forEach(function(o){o.t+=o.v*dt;if(o.t>1.03)o.t=-.03;});
-    me+=.034*dt;if(me>1.02)me=-.02;
+    ships.forEach(function(o){o.t+=o.v*dt;if(o.t>1.04)o.t=-.04;});
+    me+=.032*dt;if(me>1.03)me=-.03;
     place();frame=requestAnimationFrame(tick);
   }
   function go(){cancelAnimationFrame(frame);if(!paused&&seen&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick);}btn.textContent=paused?'Set the ships sailing':'Pause the ships';}
