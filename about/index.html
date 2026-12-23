@@ -16,13 +16,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=4e92f181">
+<script>try{var m=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=m||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="../css/style.css?v=0c3e480a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="brand" href="../">Anil Kumar Korupoju</a><nav aria-label="Main"><a href="../research/">Research</a><a href="../assurance/">Assurance</a><a href="../about/" aria-current=page>About</a><a href="../docs/Resume.pdf">Résumé</a></nav><nav class="work-nav" aria-label="Projects"><a href="../projects/navisight/">NAVISIGHT</a><a href="../projects/fides/">FIDES</a><a href="../projects/marivision/">MARIVISION</a><a href="../projects/scre/">SCRE</a><a href="../projects/stackfix/">StackFix</a><a href="../projects/chatpdf/">ChatPDF</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="../">Anil Kumar Korupoju</a><div class="tools"><nav aria-label="Main"><a href="../research/">Research</a><a href="../assurance/">Assurance</a><a href="../about/" aria-current=page>About</a><a href="../docs/Resume.pdf">Résumé</a></nav><button class="theme" id="theme" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g><path class="moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div><nav class="work-nav" aria-label="Projects"><a href="../projects/navisight/">NAVISIGHT</a><a href="../projects/fides/">FIDES</a><a href="../projects/marivision/">MARIVISION</a><a href="../projects/scre/">SCRE</a><a href="../projects/stackfix/">StackFix</a><a href="../projects/chatpdf/">ChatPDF</a></nav></div></header>
 <main id="main">
-<div class="wrap title"><h1>From ship structures to AI that people can rely on</h1></div><figure class="band"><canvas id="band" data-draw="about" role="img" aria-label="Animation: a ship hull drawn as a mesh bends over waves, with colours showing stress"></canvas><figcaption class="wrap"><p>Where I started: how a hull bends over waves, and where the stress builds up. The bending is exaggerated.</p></figcaption></figure><div class="wrap"><div class="intro"><p>I’m an applied AI researcher. My title at the Indian Register of Shipping is Senior Surveyor, in R&amp;D.</p><div class=acts><a href="../docs/Resume.pdf">Résumé, 2 pages</a><a href="../docs/CV.pdf">Full CV, 4 pages</a></div></div></div>
+<div class="wrap title"><h1>From ship structures to AI that people can rely on</h1></div><figure class="band"><canvas id="band" data-draw="about" role="img" aria-label="Animation: a crane lowers blocks into place to build a ship in a dry dock, then the dock floods and she sails out"></canvas><figcaption class="wrap"><p>I started with how ships are put together so that people can rely on them. Now I ask the same of AI.</p></figcaption></figure><div class="wrap"><div class="intro"><p>I’m an applied AI researcher. My title at the Indian Register of Shipping is Senior Surveyor, in R&amp;D.</p><div class=acts><a href="../docs/Resume.pdf">Résumé, 2 pages</a><a href="../docs/CV.pdf">Full CV, 4 pages</a></div></div></div>
 <section class="sec"><h2>Background</h2><div class="flow">
 <img class="me" src="../assets/profile.jpg" width="400" height="400" alt="Anil Kumar Korupoju"><p>I trained as a structural engineer, with an M.Tech from IIT Kharagpur, and joined the research division of the Indian Register of Shipping in 2012. I started with fatigue and finite element models. Machine learning came in as a better way to answer some of the same questions, then became the work itself.</p><p>At IRS I helped build a tool that uses BERT, BART and T5 to turn external finite element reports into the format reviewers need. AK Lab is where I pursue research of my own.</p>
 </div></section>
@@ -40,6 +41,7 @@
 </div></section>
 </main>
 <footer><div class="wrap"><span>AK Lab, my personal research lab. Mumbai.</span><span class="links"><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a><button class="hold" id="motion-hold" type="button" hidden>Pause the scene</button></span></div></footer>
-<script src="../js/band.js?v=49d907b3"></script>
+<script src="../js/theme.js?v=cb54762b"></script>
+<script src="../js/band.js?v=1b991e5f"></script>
 </body>
 </html>
