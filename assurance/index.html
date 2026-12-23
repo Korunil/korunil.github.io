@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI assurance | Anil Kumar Korupoju</title>
+<meta name="description" content="Eight questions I ask before relying on an AI system, answered for my own model, including where the answer is no.">
+<link rel="canonical" href="https://korunil.github.io/assurance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI assurance | Anil Kumar Korupoju">
+<meta property="og:description" content="Eight questions I ask before relying on an AI system, answered for my own model, including where the answer is no.">
+<meta property="og:url" content="https://korunil.github.io/assurance/">
+<meta property="og:image" content="https://korunil.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preload" href="../assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script>try{var m=localStorage.getItem('mode')}catch(e){}document.documentElement.dataset.mode=m||(matchMedia('(prefers-color-scheme:dark)').matches?'night':'day')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../">AK Lab</a>
+<nav aria-label="Main"><a href="../#work">Work</a><a href="../research/">Research</a><a href="../assurance/" aria-current=page>Assurance</a><a href="../architecture/">Architecture</a><a href="../#about">About</a></nav>
+<button class="mode" type="button">Night display</button>
+</div></header>
+<main id="main">
+<div class="wrap page"><h1>How I decide whether to trust an AI system</h1><p class="lede">Ships, bridges and aircraft are not approved because their designers are confident. Someone independent asks for evidence. I think AI in safety roles should meet the same standard, starting with my own.</p></div>
+<section class="sec"><div class="wrap"><div><h2>Eight questions</h2></div><div class="stack">
+<p>These come from my work in classification and from <a href="https://cyprusshippingnews.com/2026/04/06/why-ai-in-maritime-safety-requires-class-discipline-2/">what I have written on assuring AI at sea</a>. The right-hand column answers them for NAVISIGHT, including where the answer is no.</p><div class="scroll"><table class="fold"><thead><tr><th scope="col">Question</th><th scope="col">My answer for NAVISIGHT</th></tr></thead><tbody><tr><th scope="row">What is it for, and what is it not for?</th><td>Helping an analyst decide which tracks to look at. It should not trigger action without a person.</td></tr><tr><th scope="row">Can the data be trusted?</th><td>Partly. AIS has gaps, errors and forgeries, so six of the 41 inputs describe data quality. Those signals reduce the problem and don’t remove it.</td></tr><tr><th scope="row">Was it tested on data it had never seen?</th><td>Yes. Training, calibration and test periods follow one another in time, so nothing from the future leaks into training.</td></tr><tr><th scope="row">Who chose the alarm limit, and when?</th><td>It was fixed at the 99.5th percentile of the calibration period, before testing.</td></tr><tr><th scope="row">What does it miss?</th><td>Most of the simulated anomalies at that limit: recall is 0.07. The published paper reports this next to the headline score.</td></tr><tr><th scope="row">How certain are the results?</th><td>The gap between the two scoring methods has a 95% confidence interval of 0.029 to 0.084. The anomalies are simulated, so real-world detection is still unknown.</td></tr><tr><th scope="row">Can a person see why it raised a flag?</th><td>To a degree. It shows the nearest historical matches and both scores. I haven’t tested whether that helps an operator decide better.</td></tr><tr><th scope="row">Who notices when it drifts?</th><td>Nobody yet. It is a research prototype with no monitoring in service. Before any deployment it would need drift checks, a revalidation trigger and a way to roll back.</td></tr></tbody></table></div>
+</div></div></section>
+<section class="sec tint"><div class="wrap"><div><h2>What I bring to it</h2></div><div class="stack">
+<h3>I build the systems</h3><p>Reviewing a model is easier when you have trained one, broken it and had to explain the result. My <a href="../#work">open-source work</a> covers self-supervised learning, retrieval and language models.</p>
+<h3>I know how safety evidence becomes a rule</h3><p>I have worked in a classification society since 2012, authored IMO submissions and contributed to the IMO Code on Alerts and Indicators, 2025. Alerts raise the same difficulty as AI alarms: too many, and people stop responding.</p>
+<h3>I audit against standards</h3><p>I’m a lead auditor for ISO 9001 (quality management) and ISO 27001 (information security).</p>
+</div></div></section>
+<section class="sec"><div class="wrap"><div><h2>Further reading</h2></div><div class="stack">
+<p><a href="https://splash247.com/most-maritime-ai-failures-will-be-data-failures-not-algorithmic/">Most Maritime AI Failures Will Be Data Failures, Not Algorithmic</a>, Splash247</p><p><a href="https://www.seanews.co.uk/maritime/why-data-quality-will-make-or-break-maritime-ai">Why Data Quality Will Make or Break Maritime AI</a>, SeaNews</p><p><a href="../projects/navisight/#limits">What the NAVISIGHT numbers leave out</a></p>
+</div></div></section>
+
+</main>
+<footer><div class="wrap">
+<span>AK Lab is the personal research lab of Anil Kumar Korupoju, Mumbai.</span>
+<span class="links"><a href="mailto:anil.korupoju@outlook.com">Email</a><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

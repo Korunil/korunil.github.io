@@ -1,654 +1,81 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>NAVISIGHT | AK Lab</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVISIGHT | Self-supervised maritime anomaly detection</title>
+<meta name="description" content="A transformer trained on 192 million AIS reports finds unusual vessel behaviour without labels. Paper, open code, results and their limits.">
+<link rel="canonical" href="https://korunil.github.io/projects/navisight/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NAVISIGHT | Self-supervised maritime anomaly detection">
+<meta property="og:description" content="A transformer trained on 192 million AIS reports finds unusual vessel behaviour without labels. Paper, open code, results and their limits.">
+<meta property="og:url" content="https://korunil.github.io/projects/navisight/">
+<meta property="og:image" content="https://korunil.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.png">
-<link rel="stylesheet" href="../../css/main.css">
-<link rel="stylesheet" href="../../css/hero.css">
-<link rel="stylesheet" href="../../css/cards.css">
-<link rel="stylesheet" href="../../css/animations.css">
-<link rel="stylesheet" href="../../css/responsive.css">
-
+<link rel="preload" href="../../assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/style.css">
+<script>try{var m=localStorage.getItem('mode')}catch(e){}document.documentElement.dataset.mode=m||(matchMedia('(prefers-color-scheme:dark)').matches?'night':'day')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "NAVISIGHT: A self-supervised maritime anomaly detection framework for AIS trajectories", "author": {"@type": "Person", "name": "Anil Kumar Korupoju"}, "datePublished": "2026-11-28", "isPartOf": {"@type": "Periodical", "name": "Ocean Engineering"}, "sameAs": "https://doi.org/10.1016/j.oceaneng.2026.129570"}</script>
 </head>
-
 <body>
-
-<header>
-
-<div class="navbar">
-
-<a href="https://korunil.github.io/" class="logo">
-
-<span class="logo-ak">AK</span>
-
-<span class="logo-lab">LAB</span>
-
-</a>
-
-<a href="../../index.html" class="resume-btn">
-
-← Back
-
-</a>
-
-</div>
-
-</header>
-
-<!-- ================================================= -->
-
-<section class="hero">
-
-<div class="hero-content">
-
-<div class="hero-tag">
-
-Foundation AI Research
-
-</div>
-
-<h1>
-
-NAVISIGHT
-
-<span class="gradient">
-
-Self-Supervised Maritime Intelligence
-
-</span>
-
-</h1>
-
-<p class="hero-description">
-
-A transformer-based maritime foundation model trained on
-approximately 192 million AIS observations using
-self-supervised representation learning for vessel behaviour
-modelling, anomaly detection and operational intelligence.
-
-Designed to learn maritime behaviour directly from data,
-without labelled anomalies.
-
-</p>
-
-<div class="hero-buttons">
-
-<a
-
-href="https://github.com/Korunil/navisight"
-
-target="_blank"
-
-class="primary-btn">
-
-GitHub
-
-</a>
-
-<a
-
-href="https://github.com/Korunil/navisight"
-
-target="_blank"
-
-class="secondary-btn">
-
-Resume
-
-</a>
-
-</div>
-
-</div>
-
-<div class="hero-image">
-
-<img src="../../images/navisight.png">
-
-</div>
-
-</section>
-
-<!-- ================================================= -->
-
-<section>
-
-<div class="section-title">
-
-Research Vision
-
-</div>
-
-<h2>
-
-The Challenge
-
-</h2>
-
-<p>
-
-Maritime anomaly detection traditionally depends on manually
-defined behavioural rules or supervised learning requiring
-large labelled datasets.
-
-NAVISIGHT explores a different paradigm.
-
-Instead of learning anomalies directly,
-the model first learns what normal maritime behaviour looks
-like using self-supervised transformer representation
-learning.
-
-Behavioural deviations naturally emerge as anomalies within
-the learned latent representation space.
-
-</p>
-
-</section>
-
-<!-- ================================================= -->
-
-<section>
-
-<div class="section-title">
-
-Scale
-
-</div>
-
-<h2>
-
-Dataset
-
-</h2>
-
-<div class="project-grid">
-
-<div class="stat-card">
-
-<h2 class="counter" data-target="192">
-
-0
-
-</h2>
-
-<p>
-
-Million AIS Messages
-
-</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2>
-
-35
-
-</h2>
-
-<p>
-
-Engineered Features
-
-</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2>
-
-128
-
-</h2>
-
-<p>
-
-Transformer Dimension
-
-</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2>
-
-0.93
-
-</h2>
-
-<p>
-
-Maximum AUROC
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================================================= -->
-
-<section>
-
-<div class="section-title">
-
-Architecture
-
-</div>
-
-<h2>
-
-Foundation Model Architecture
-
-</h2>
-
-<img
-
-src="../../images/navisight.png"
-
-style="width:100%;
-border-radius:18px;
-margin-top:40px;">
-
-</section>
-
-<!-- ================================================= -->
-
-<section>
-
-<div class="section-title">
-
-Learning Pipeline
-
-</div>
-
-<h2>
-
-Representation Learning Workflow
-
-</h2>
-
-<div class="timeline-mini">
-
-<span>AIS</span>
-
-<div></div>
-
-<span>Weather</span>
-
-<div></div>
-
-<span>Feature Engineering</span>
-
-<div></div>
-
-<span>Transformer Encoder</span>
-
-<div></div>
-
-<span>Latent Space</span>
-
-<div></div>
-
-<span>Memory Bank</span>
-
-<div></div>
-
-<span>Anomaly Detection</span>
-
-</div>
-
-</section>
-
-<!-- ================================================= -->
-
-<section>
-
-<div class="section-title">
-
-Model Components
-
-</div>
-
-<div class="project-grid">
-
-<div class="stat-card">
-
-<h3>
-
-MaritimeMAE
-
-</h3>
-
-<p>
-
-Transformer encoder trained using masked reconstruction.
-
-</p>
-
-</div>
-
-<div class="stat-card">
-
-<h3>
-
-Dual-Channel Detector
-
-</h3>
-
-<p>
-
-Reconstruction + manifold drift anomaly detection.
-
-</p>
-
-</div>
-
-<div class="stat-card">
-
-<h3>
-
-Latent Memory Bank
-
-</h3>
-
-<p>
-
-Behavioural embedding retrieval.
-
-</p>
-
-</div>
-
-<div class="stat-card">
-
-<h3>
-
-Representation Evaluator
-
-</h3>
-
-<p>
-
-Operational intelligence through latent analysis.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================================================= -->
-
-<section>
-
-<div class="section-title">
-
-Benchmark Results
-
-</div>
-
-<h2>
-
-Performance
-
-</h2>
-
-<div class="project-grid">
-
-<div class="stat-card">
-
-<h2>
-
-0.93
-
-</h2>
-
-<p>
-
-Representation AUROC
-
-</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2>
-
-192M
-
-</h2>
-
-<p>
-
-AIS Observations
-
-</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2>
-
-Transformer
-
-</h2>
-
-<p>
-
-Self-Supervised Learning
-
-</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2>
-
-Ocean Engineering
-
-</h2>
-
-<p>
-
-Journal Submission
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================================================= -->
-
-<section>
-
-<div class="section-title">
-
-Methodology
-
-</div>
-
-<h2>
-
-Overview of NAVISIGHT
-
-</h2>
-
-<p>
-
-Various pipelines and processes from data ingestion to inference
-
-</p>
-
-<div class="gallery">
-  
-    <img src="https://raw.githubusercontent.com/Korunil/navisight/main/assets/navisight_methodology.png"
-         alt="Methodology">
-
-</div>
-  
-</section>
-  
-<section>
-
-<div class="section-title">
-
-Gallery
-
-</div>
-
-<h2>
-
-Dashboard
-
-</h2>
-
-<p>
-
-Screenshots showing overview of dashboard and various anomalies
-
-</p>
-
-<div class="gallery">
-
-    <img src="https://raw.githubusercontent.com/Korunil/navisight/main/assets/dashboard_overview.png"
-         alt="Overview" style="width:25vw">
-
-    <img src="https://raw.githubusercontent.com/Korunil/navisight/main/assets/dashboard_coastalcreep.png"
-         alt="Coastal creep" style="width:25vw">
-
-    <img src="https://raw.githubusercontent.com/Korunil/navisight/main/assets/dashboard_deadreckoning.png"
-         alt="Dead reckoning" style="width:25vw">
-
-    <img src="https://raw.githubusercontent.com/Korunil/navisight/main/assets/dashboard_loitering.png"
-         alt="Loitering" style="width:25vw">
-
-</div>
-  
-</section>
-
-<!-- ================================================= -->
-
-<section>
-
-<div class="section-title">
-
-Research Paper
-
-</div>
-
-<h2>
-
-Publication
-
-</h2>
-
-<p>
-
-NAVISIGHT
-
-A Self-Supervised Maritime Anomaly Detection Framework
-for AIS Trajectories
-
-DOI:https://doi.org/10.1016/j.oceaneng.2026.129570
-
-Ocean Engineering
-
-</p>
-
-</section>
-
-<!-- ================================================= -->
-
-<section>
-
-<div class="section-title">
-
-Future Roadmap
-
-</div>
-
-<div class="project-grid">
-
-<div class="stat-card">
-
-<h3>
-
-Foundation Maritime LLM
-
-</h3>
-
-</div>
-
-<div class="stat-card">
-
-<h3>
-
-Trajectory Forecasting
-
-</h3>
-
-</div>
-
-<div class="stat-card">
-
-<h3>
-
-Port Intelligence
-
-</h3>
-
-</div>
-
-<div class="stat-card">
-
-<h3>
-
-Fleet Behaviour Modelling
-
-</h3>
-
-</div>
-
-</div>
-
-</section>
-
-<footer>
-
-<p>
-
-© 2026 AK Lab
-
-</p>
-
-</footer>
-
-<script src="../../js/main.js"></script>
-
-<script src="../../js/particles.js"></script>
-  
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../">AK Lab</a>
+<nav aria-label="Main"><a href="../../#work" aria-current=page>Work</a><a href="../../research/">Research</a><a href="../../assurance/">Assurance</a><a href="../../architecture/">Architecture</a><a href="../../#about">About</a></nav>
+<button class="mode" type="button">Night display</button>
+</div></header>
+<main id="main">
+<div class="wrap page"><h1>NAVISIGHT learns how ships behave, then notices when one doesn’t</h1><p class="lede">A self-supervised transformer trained on 192 million vessel position reports from the waters around Piraeus. It needs no labelled examples of spoofing, loitering or other suspicious movement.</p><div class=acts><a class="btn main" href="https://doi.org/10.1016/j.oceaneng.2026.129570">Read the paper</a><a class="btn" href="https://github.com/Korunil/navisight">View the code</a></div></div>
+<section class="sec"><div class="wrap"><div><h2>The problem</h2></div><div class="stack">
+<p>Ships broadcast their position, speed and course over AIS. The reports can be wrong, faked or simply strange, and almost none of those cases are ever confirmed and recorded. A supervised model has nothing trustworthy to learn from.</p><p>Fixed rules have the opposite weakness. A speed limit or a geofence catches what someone thought of in advance, and the same track can be normal for a ferry and odd for a tanker.</p>
+</div></div></section>
+<section class="sec"><div class="wrap"><div><h2>How it works</h2></div><div class="stack">
+<ol class="steps"><li><div><b>Build the picture</b>Each report is joined with weather, distance to coast and port, and data-quality signals: 41 features per step, in windows of 60 steps.</div></li><li><div><b>Learn normal behaviour</b>A four-layer transformer sees each window with 75% of it hidden and learns to fill in the rest. A contrastive objective keeps similar behaviour close together.</div></li><li><div><b>Remember it</b>Every window becomes a 128-number summary, stored in a searchable index. Each vessel class has its own index, so ships are compared with their peers.</div></li><li><div><b>Check new tracks two ways</b>One score measures how badly the model reconstructs the track. The other measures how far it sits from its nearest neighbours in the past.</div></li><li><div><b>Set limits from normal data</b>Alarm limits are the 99.5th percentile of a separate calibration period. They are never tuned on the test data.</div></li></ol><figure class="shot"><a href="../../assets/img/navisight-architecture.webp"><img src="../../assets/img/navisight-architecture.webp" width="1693" height="929" loading="lazy" alt="NAVISIGHT architecture: four input groups are projected and position-encoded, passed through a four-layer transformer encoder, and trained with reconstruction and contrastive objectives."></a><figcaption>Model architecture. Select the figure to view it full size.</figcaption></figure>
+</div></div></section>
+<section class="sec"><div class="wrap"><div><h2>Results</h2></div><div class="stack">
+<p>The main test used 300 pairs of tracks. Each pair is a real passage and the same passage altered to simulate dead-reckoning drift, coastal creep or loitering.</p>
+<div class="plot"><p><strong>AUROC on the 300-pair test</strong></p><div class="row us"><span>Peer comparison</span><i style="--v:0.9309"><b>0.93</b></i></div><div class="row us"><span>Reconstruction</span><i style="--v:0.8737"><b>0.87</b></i></div>
+<p class="g">Reference detectors on a separate benchmark, for context and not a like-for-like comparison</p>
+<div class="row "><span>Isolation Forest</span><i style="--v:0.6252"><b>0.63</b></i></div><div class="row "><span>LSTM autoencoder</span><i style="--v:0.5617"><b>0.56</b></i></div><div class="row "><span>Local Outlier Factor</span><i style="--v:0.5431"><b>0.54</b></i></div><div class="row "><span>One-Class SVM</span><i style="--v:0.5007"><b>0.50</b></i></div></div>
+<p>Peer comparison beat reconstruction by 0.057 (95% confidence interval 0.029 to 0.084). Asking “who else moves like this?” told me more than asking “can I predict this?”</p>
+</div></div></section>
+<section class="sec tint" id=limits><div class="wrap"><div><h2>What the numbers leave out</h2></div><div class="stack">
+<p>With strict alarm limits, the combined detector found 20 of the 300 altered tracks and raised 2 false alarms.</p>
+<div class="dots" role="img" aria-label="300 dots, one per altered track. 20 are filled, showing the ones detected."><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p>That is precision of 0.91 and recall of 0.07. The limits were set to keep false alarms rare, because an operator who is interrupted too often stops listening. The model orders tracks well, but turning that order into an operational alarm means choosing how many misses are acceptable.</p>
+<h3>Other limits</h3>
+<p>The anomalies are simulated. The results do not measure how many real incidents would be caught, because no verified set of incidents was available to test against.</p>
+<p>The model has seen one region. Another port, season or traffic mix would need fresh calibration and testing. It also inherits every gap and error in AIS itself.</p>
+<p>It is a research prototype meant to support an analyst, who still makes the decision.</p>
+</div></div></section>
+<section class="sec"><div class="wrap"><div><h2>Dashboard</h2></div><div class="stack">
+<p>A Streamlit dashboard replays a track, shows both scores and the nearest historical matches, and lets you inject the three simulated anomalies.</p>
+<figure class="shot"><img src="../../assets/img/navisight-dashboard.webp" width="1600" height="797" loading="lazy" alt="NAVISIGHT dashboard showing a vessel track on a map with its combined, reconstruction and peer-comparison scores."><figcaption>An unaltered passage, with the combined score below the alarm limit.</figcaption></figure>
+</div></div></section>
+<section class="sec"><div class="wrap"><div><h2>Data and setup</h2><p>Open data, open code, and time periods that never overlap.</p></div><div class="stack">
+<dl class="facts"><dt>Position reports</dt><dd>191,974,653, Piraeus AIS dataset</dd><dt>Weather</dt><dd>NOAA</dd><dt>Training</dt><dd>January 2018 to June 2019</dd><dt>Calibration</dt><dd>July to September 2019</dd><dt>Test</dt><dd>October to December 2019</dd><dt>Test sample</dt><dd>300 pairs from 214 anonymised vessels</dd><dt>Built with</dt><dd>PyTorch, Polars, HNSW, Parquet, Streamlit</dd><dt>Licence</dt><dd>Apache 2.0</dd></dl>
+</div></div></section>
+<section class="sec"><div class="wrap"><div><h2>Cite it</h2></div><div class="stack">
+<p>Korupoju, A. K. NAVISIGHT: A self-supervised maritime anomaly detection framework for AIS trajectories. <cite>Ocean Engineering</cite> 373, 129570. <a href="https://doi.org/10.1016/j.oceaneng.2026.129570">doi.org/10.1016/j.oceaneng.2026.129570</a></p><details><summary>BibTeX</summary><pre>@article{korupoju2026navisight,
+  title   = {NAVISIGHT: A self-supervised maritime anomaly detection
+             framework for AIS trajectories},
+  author  = {Korupoju, Anil Kumar},
+  journal = {Ocean Engineering},
+  volume  = {373},
+  pages   = {129570},
+  year    = {2027},
+  doi     = {10.1016/j.oceaneng.2026.129570}
+}</pre></details><p>In the press: <a href="https://smartmaritimenetwork.com/2026/11/30/maritime-ais-anomaly-detection-framework-open-sourced/">Smart Maritime Network</a>, 30 November 2026.</p>
+</div></div></section>
+
+</main>
+<footer><div class="wrap">
+<span>AK Lab is the personal research lab of Anil Kumar Korupoju, Mumbai.</span>
+<span class="links"><a href="mailto:anil.korupoju@outlook.com">Email</a><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span>
+</div></footer>
+<script src="../../js/site.js"></script>
 </body>
-
 </html>
