@@ -18,12 +18,13 @@ img,video{display:block;max-width:100%;height:auto}
 .soft,cite+span,figcaption,dt{color:var(--soft)}
 [hidden]{display:none!important}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem 1rem;z-index:9}
-/* small boats: behind the text, never under the pointer */
-body{position:relative}
-.boats{position:absolute;inset:0 0 auto;width:100%;height:0;z-index:-1;overflow:hidden;pointer-events:none;color:var(--water);opacity:.62}
 .hold{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--quiet);text-decoration-thickness:1px;text-underline-offset:.22em}
 .hold:hover{text-decoration-color:currentColor}
-@media print{.boats,.hold{display:none}}
+@media print{.hold{display:none}}
+/* one drawing per page */
+.band{margin-top:clamp(2rem,4vw,3.5rem)}
+.band canvas{display:block;width:100%;height:clamp(210px,25vw,370px);background:#0e3550}
+.band figcaption{margin-top:.8rem}
 /* page grid: labels hang on the left edge, all text sits on the second axis */
 .wrap,.sec{max-width:1320px;margin-inline:auto;padding-inline:clamp(1.25rem,4.5vw,4.5rem)}
 .sec,.intro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:2rem}
@@ -84,7 +85,7 @@ nav{display:flex;flex-wrap:wrap;gap:.2rem 1.7rem}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
 .dots i.f{background:var(--mark)}
 /* media */
-figcaption{margin-top:.6rem;max-width:38em}
+figcaption{margin-top:.6rem}figcaption:not(.wrap){max-width:38em}
 .flow>*+figure,.flow>*+video,.flow>*+.pair{margin-top:2rem}
 .shot img,video{background:#fff}
 video{width:100%;max-width:40rem}

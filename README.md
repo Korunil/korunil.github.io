@@ -24,7 +24,7 @@ Plain HTML, CSS and JavaScript, with no build step. Push to `main` and GitHub Pa
 | `architecture/` | Redirect to the home page, for old links |
 | `projects/` | One folder per project |
 | `css/style.css` | All styling; colours are the variables at the top |
-| `js/boats.js` | Small boats that sail around the text on every page |
+| `js/band.js` | The drawing at the top of each inner page |
 | `js/traffic.js` | The interactive ship traffic on the home page |
 | `docs/` | CV, résumé and reviewer certificates |
 

@@ -50,13 +50,13 @@
   var fleet=document.getElementById('fleet'),own=document.getElementById('own'),
       ping=document.getElementById('ping'),btn=document.getElementById('hold'),ships=[],me=.3,was=false,pinged=-9,
       still=matchMedia('(prefers-reduced-motion:reduce)'),paused=still.matches||kept(),seen=true,frame=0,last=0,clock=0;
-  function kept(){try{return localStorage.getItem('boats')==='off';}catch(e){return false;}}
-  function tell(){try{localStorage.setItem('boats',paused?'off':'on');}catch(e){}dispatchEvent(new CustomEvent('hold',{detail:paused}));}
+  function kept(){try{return localStorage.getItem('motion')==='off';}catch(e){return false;}}
+  function tell(){try{localStorage.setItem('motion',paused?'off':'on');}catch(e){}}
   function el(n,at,to){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);to.appendChild(e);return e;}
   // a ship seen from above: tapered stern, pointed bow, bridge aft, then hatches or a tanker's deck pipe
   function ship(l,kind,to){
     var w=l*.235,h=l/2,g=el('g',{},to),ink={fill:'var(--paper)'};
-    el('path',{d:'M'+h+' 0C'+h*.86+' '+-w*.3+' '+h*.68+' '+-w/2+' '+h*.42+' '+-w/2+'H'+-h*.86+'Q'+-h+' '+-w/2+' '+-h+' '+-w*.28+'V'+w*.28+'Q'+-h+' '+w/2+' '+-h*.86+' '+w/2+'H'+h*.42+'C'+h*.68+' '+w/2+' '+h*.86+' '+w*.3+' '+h+' 0Z',fill:'currentColor',stroke:'var(--paper)','stroke-width':1.4,'paint-order':'stroke'},g);
+    el('path',{d:'M'+h+' 0C'+h*.86+' '+-w*.3+' '+h*.68+' '+-w/2+' '+h*.42+' '+-w/2+'H'+-h*.86+'Q'+-h+' '+-w/2+' '+-h+' '+-w*.28+'V'+w*.28+'Q'+-h+' '+w/2+' '+-h*.86+' '+w/2+'H'+h*.42+'C'+h*.68+' '+w/2+' '+h*.86+' '+w*.3+' '+h+' 0Z',fill:'currentColor',stroke:'var(--paper)','stroke-width':2,'paint-order':'stroke'},g);
     el('rect',{x:-h*.8,y:-w*.29,width:l*.085,height:w*.58,rx:.6,fill:'var(--paper)'},g);
     if(kind===0)for(var k=0;k<4;k++)el('rect',{x:-h*.5+k*l*.15,y:-w*.27,width:l*.11,height:w*.54,fill:'var(--paper)',opacity:.55},g);
     if(kind===1)el('rect',{x:-h*.46,y:-w*.07,width:l*.56,height:w*.14,fill:'var(--paper)',opacity:.6},g);
@@ -67,12 +67,12 @@
     return {x:t*W,y:(z[i]+(z[i+1]-z[i])*u)*H,a:Math.atan2((a+(b-a)*u)*H,W/(N-1))*57.2958};
   }
   function crew(){ // fewer ships on narrow screens
-    var n=W<600?9:W<1000?14:20;if(ships.length===n)return place();
+    var n=W<600?6:W<1000?8:11;if(ships.length===n)return place();
     fleet.textContent='';own.textContent='';ships=[];seed=77;
     for(var k=0;k<n;k++){
-      var size=(W<600?20:28)+rnd()*(W<600?8:16),o={z:tracks[(k*29+11)%M],t:((k*.618)%1)*1.08-.04,v:.019+.005*rnd()};
+      var size=(W<600?28:46)+rnd()*(W<600?10:24),o={z:tracks[(k*29+11)%M],t:((k*.618)%1)*1.12-.06,v:.019+.005*rnd()};
       o.el=ship(size,k%3,fleet);ships.push(o);}
-    ship(W<600?32:48,0,own);
+    ship(W<600?44:78,0,own);
     place();
   }
   function place(){
@@ -82,12 +82,12 @@
     own.style.color=hot?'var(--mark)':'var(--ink)';
     if(hot&&!was&&!paused)pinged=clock;was=hot; // one ring at the moment of the alarm
     var a=(clock-pinged)/1.3;ping.setAttribute('cx',m.x);ping.setAttribute('cy',m.y);
-    ping.setAttribute('r',a<1?26+34*a:0);ping.style.opacity=a<1?1-a:0;
+    ping.setAttribute('r',a<1?(W<600?30:46)+34*a:0);ping.style.opacity=a<1?1-a:0;
   }
   function tick(now){
     var dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
-    ships.forEach(function(o){o.t+=o.v*dt;if(o.t>1.04)o.t=-.04;});
-    me+=.032*dt;if(me>1.03)me=-.03;
+    ships.forEach(function(o){o.t+=o.v*dt;if(o.t>1.06)o.t=-.06;});
+    me+=.03*dt;if(me>1.05)me=-.05;
     place();frame=requestAnimationFrame(tick);
   }
   function go(){cancelAnimationFrame(frame);if(!paused&&seen&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick);}btn.textContent=paused?'Set the ships sailing':'Pause the ships';}
