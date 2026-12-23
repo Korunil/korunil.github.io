@@ -23,8 +23,16 @@ img,video{display:block;max-width:100%;height:auto}
 @media print{.hold{display:none}}
 /* one drawing per page */
 .band{margin-top:clamp(2rem,4vw,3.5rem)}
-.band canvas{display:block;width:100%;height:clamp(210px,25vw,370px);background:#0e3550}
-.band figcaption{margin-top:.8rem}
+.band canvas{display:block;width:100%;height:clamp(300px,37vw,560px);background:#154b6d}
+.band figcaption{margin-top:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 2rem}
+.sea{display:flex;align-items:center;gap:.8rem;color:var(--ink);font-weight:600}.sea input{width:min(15rem,45vw);accent-color:var(--water);cursor:pointer}
+/* projects sit in the header of every page, and each project leads to the next */
+.work-nav{width:100%;margin-top:.55rem;padding-top:.75rem;border-top:1px solid var(--line);font-weight:600}
+.next{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:2rem;margin-top:clamp(5rem,9vw,8rem);text-decoration:none}
+.next span{color:var(--soft);padding-top:.35rem}.next strong{font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.1;font-weight:500;letter-spacing:-.03em}
+.next:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.12em}.next p{grid-column:2;margin-top:.4rem;color:var(--soft)}
+@media(max-width:820px){.next{grid-template-columns:1fr}.next p{grid-column:1}}
+@media(max-width:560px){.work-nav{gap:.1rem 1rem;font-size:.95rem}}
 /* page grid: labels hang on the left edge, all text sits on the second axis */
 .wrap,.sec{max-width:1320px;margin-inline:auto;padding-inline:clamp(1.25rem,4.5vw,4.5rem)}
 .sec,.intro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:2rem}
@@ -38,7 +46,7 @@ header a{text-decoration:none}
 header a:hover,header [aria-current]{text-decoration:underline;text-decoration-color:currentColor}
 .brand{font-weight:600}
 nav{display:flex;flex-wrap:wrap;gap:.2rem 1.7rem}
-.title{padding-top:clamp(3rem,8vw,7rem)}
+.title{padding-top:clamp(2.4rem,5.5vw,5rem)}
 .title h1{max-width:17em}
 .intro{margin-top:clamp(1.8rem,3.5vw,3rem)}
 .intro>*{grid-column:2}

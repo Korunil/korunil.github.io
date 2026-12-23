@@ -27,14 +27,21 @@
     var all=[];tracks.forEach(function(z,k){for(var i=0;i<N;i++)all.push(score(z,i,k));});
     all.sort(function(a,b){return a-b;});limit=all[Math.floor(all.length*.995)];
   }
-  function path(z,a,b){var s='';for(var i=a;i<=b;i++)s+=(i>a?'L':'M')+(i/(N-1)*W).toFixed(1)+' '+(z[i]*H).toFixed(1);return s;}
+  var sea=0; // the whole picture rides one slow swell, so the comparison between tracks is untouched
+  function lift(x){return H*(.02*Math.sin(x*.0052-sea*1.15)+.011*Math.sin(x*.0117-sea*1.75+1));}
+  function path(z,a,b,step){var s='';step=step||1;for(var i=a;i<=b;i=i<b?Math.min(b,i+step):b+1){var x=i/(N-1)*W;s+=(i>a?'L':'M')+x.toFixed(1)+' '+(z[i]*H+lift(x)).toFixed(1);}return s;}
   var base,route=[],flag=[];
+  var runs=[],lines=[];
+  function ride(){ // put every line, and the handle, on the swell
+    lines.forEach(function(p,k){p.setAttribute('d',path(tracks[k],0,N-1,3));});
+    mine.setAttribute('d',path(route,0,N-1));odd.setAttribute('d',runs.map(function(q){return path(route,q[0],q[1]);}).join(''));
+    var gx=Math.round(at*(N-1))/(N-1)*W;grip.setAttribute('transform','translate('+gx+' '+(route[Math.round(at*(N-1))]*H+lift(gx))+')');
+  }
   function draw(){
-    var z=route=base.map(function(y,i){var t=(i/(N-1)-at)/.105;return y+pull*Math.exp(-t*t/2);}),bad=0,s='',run=-1;
+    var z=route=base.map(function(y,i){var t=(i/(N-1)-at)/.105;return y+pull*Math.exp(-t*t/2);}),bad=0,run=-1;runs=[];
     for(var i=0;i<N;i++){var hit=flag[i]=score(z,i,-1)>limit;if(hit){bad++;if(run<0)run=i;}
-      if(run>=0&&(!hit||i===N-1)){s+=path(z,Math.max(0,run-1),hit?i:i-1);run=-1;}}
-    mine.setAttribute('d',path(z,0,N-1));odd.setAttribute('d',s);
-    var gi=Math.round(at*(N-1));grip.setAttribute('transform','translate('+(gi/(N-1)*W)+' '+(z[gi]*H)+')');
+      if(run>=0&&(!hit||i===N-1)){runs.push([Math.max(0,run-1),hit?i:i-1]);run=-1;}}
+    ride();
     var pc=Math.round(bad/N*100),off=bad>2;
     grip.style.color=off?'var(--mark)':'var(--ink)';
     say.className=off?'hit':'';
@@ -42,8 +49,7 @@
     grip.setAttribute('aria-valuenow',Math.round(-pull*100));grip.setAttribute('aria-valuetext',say.textContent);if(ships.length)place();
   }
   function size(){
-    W=svg.clientWidth;H=svg.clientHeight;svg.setAttribute('viewBox','0 0 '+W+' '+H);lanes.textContent='';
-    tracks.forEach(function(z){var p=document.createElementNS(NS,'path');p.setAttribute('d',path(z,0,N-1));lanes.appendChild(p);});draw();if(fleet)crew();
+    W=svg.clientWidth;H=svg.clientHeight;svg.setAttribute('viewBox','0 0 '+W+' '+H);lanes.textContent='';lines=tracks.map(function(){return lanes.appendChild(document.createElementNS(NS,'path'));});draw();if(fleet)crew();
   }
   function set(v){var y=base[Math.round(at*(N-1))];pull=Math.max(.07-y,Math.min(.93-y,v));draw();}
   /* ---- ships ---- */
@@ -64,13 +70,13 @@
   }
   function where(z,t){ // position and heading at any point along a track
     var f=Math.max(0,Math.min(N-1.001,t*(N-1))),i=Math.floor(f),u=f-i,a=slope(z,i),b=slope(z,i+1);
-    return {x:t*W,y:(z[i]+(z[i+1]-z[i])*u)*H,a:Math.atan2((a+(b-a)*u)*H,W/(N-1))*57.2958};
+    var x=t*W;return {x:x,y:(z[i]+(z[i+1]-z[i])*u)*H+lift(x),a:Math.atan2((a+(b-a)*u)*H+(lift(x+8)-lift(x-8))/16*W/(N-1),W/(N-1))*57.2958};
   }
   function crew(){ // fewer ships on narrow screens
     var n=W<600?6:W<1000?8:11;if(ships.length===n)return place();
     fleet.textContent='';own.textContent='';ships=[];seed=77;
     for(var k=0;k<n;k++){
-      var size=(W<600?28:46)+rnd()*(W<600?10:24),o={z:tracks[(k*29+11)%M],t:((k*.618)%1)*1.12-.06,v:.019+.005*rnd()};
+      var size=(W<600?28:46)+rnd()*(W<600?10:24),o={z:tracks[(k*29+11)%M],t:((k*.618)%1)*1.12-.06,v:(.034+.012*rnd())*Math.min(1.5,Math.max(.8,1100/W))};
       o.el=ship(size,k%3,fleet);ships.push(o);}
     ship(W<600?44:78,0,own);
     place();
@@ -85,10 +91,10 @@
     ping.setAttribute('r',a<1?(W<600?30:46)+34*a:0);ping.style.opacity=a<1?1-a:0;
   }
   function tick(now){
-    var dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+    var dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;sea+=dt;
     ships.forEach(function(o){o.t+=o.v*dt;if(o.t>1.06)o.t=-.06;});
-    me+=.03*dt;if(me>1.05)me=-.05;
-    place();frame=requestAnimationFrame(tick);
+    me+=.05*dt*Math.min(1.5,Math.max(.8,1100/W));if(me>1.05)me=-.05;
+    ride();place();frame=requestAnimationFrame(tick);
   }
   function go(){cancelAnimationFrame(frame);if(!paused&&seen&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick);}btn.textContent=paused?'Set the ships sailing':'Pause the ships';}
 

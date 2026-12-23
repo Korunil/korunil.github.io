@@ -16,13 +16,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.png">
 <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/style.css?v=978d2ef2">
+<link rel="stylesheet" href="../../css/style.css?v=4e92f181">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="brand" href="../../">Anil Kumar Korupoju</a><nav aria-label="Main"><a href="../../#work" aria-current=page>Work</a><a href="../../research/">Research</a><a href="../../assurance/">Assurance</a><a href="../../about/">About</a><a href="../../docs/CV.pdf">CV</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="../../">Anil Kumar Korupoju</a><nav aria-label="Main"><a href="../../research/">Research</a><a href="../../assurance/">Assurance</a><a href="../../about/">About</a><a href="../../docs/Resume.pdf">Résumé</a></nav><nav class="work-nav" aria-label="Projects"><a href="../../projects/navisight/">NAVISIGHT</a><a href="../../projects/fides/">FIDES</a><a href="../../projects/marivision/">MARIVISION</a><a href="../../projects/scre/">SCRE</a><a href="../../projects/stackfix/" aria-current=page>StackFix</a><a href="../../projects/chatpdf/">ChatPDF</a></nav></div></header>
 <main id="main">
-<div class="wrap title"><h1>StackFix checks its evidence before it answers</h1></div><figure class="band"><canvas id="band" data-draw="stackfix" role="img" aria-label="Drawing of one stream dividing into two"></canvas><figcaption class="wrap"><p>Every question reaches one decision: trust the archive, or search the web.</p></figcaption></figure><div class="wrap"><div class="intro"><p>A debugging assistant that searches 1.1 million Stack Overflow answers, scores how well they match, and goes to the web when they don’t.</p><div class=acts><a href="https://github.com/Korunil/stackfix">View the code</a><a href="https://huggingface.co/datasets/Korunil/stackfix">Get the dataset and indexes</a></div></div></div>
+<div class="wrap title"><h1>StackFix checks its evidence before it answers</h1></div><figure class="band"><canvas id="band" data-draw="stackfix" role="img" aria-label="Animation: barges carrying questions reach a fork in a river and take one of two routes"></canvas><figcaption class="wrap"><p>Each question is checked at the fork. Strong matches go to the archive, weak ones to the web.</p></figcaption></figure><div class="wrap"><div class="intro"><p>A debugging assistant that searches 1.1 million Stack Overflow answers, scores how well they match, and goes to the web when they don’t.</p><div class=acts><a href="https://github.com/Korunil/stackfix">View the code</a><a href="https://huggingface.co/datasets/Korunil/stackfix">Get the dataset and indexes</a></div></div></div>
 <section class="sec"><h2>The problem</h2><div class="flow">
 <p>A language model will answer a debugging question whether or not it knows the fix. Searching the web every time is slow, and a fixed archive goes out of date. StackFix treats the choice between them as a decision to be made for each question, with a number behind it.</p>
 </div></section>
@@ -42,8 +42,9 @@
 <section class="sec"><h2>Setup</h2><div class="flow">
 <dl class="facts"><div><dt>Archive</dt><dd>1,102,568 question and answer pairs from StackSample</dd></div><div><dt>Search</dt><dd>FAISS and BM25, weighted 60 to 40</dd></div><div><dt>Embeddings</dt><dd>BGE base, 768 dimensions</dd></div><div><dt>Reranker</dt><dd>BGE reranker base</dd></div><div><dt>Models</dt><dd>Mistral 7B or Llama 3 8B</dd></div><div><dt>Interface</dt><dd>Chainlit</dd></div><div><dt>Licence</dt><dd>Apache 2.0</dd></div></dl>
 </div></section>
+<a class="next wrap" href="../../projects/chatpdf/"><span>Next project</span><strong>ChatPDF</strong><p>Answers from your documents and shows the page.</p></a>
 </main>
-<footer><div class="wrap"><span>AK Lab, my personal research lab. Mumbai.</span><span class="links"><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a><button class="hold" id="motion-hold" type="button" hidden>Pause the water</button></span></div></footer>
-<script src="../../js/band.js?v=9dbd1680"></script>
+<footer><div class="wrap"><span>AK Lab, my personal research lab. Mumbai.</span><span class="links"><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a><button class="hold" id="motion-hold" type="button" hidden>Pause the scene</button></span></div></footer>
+<script src="../../js/band.js?v=49d907b3"></script>
 </body>
 </html>
