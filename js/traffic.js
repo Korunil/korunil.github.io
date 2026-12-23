@@ -49,7 +49,9 @@
   /* ---- ships ---- */
   var fleet=document.getElementById('fleet'),own=document.getElementById('own'),
       ping=document.getElementById('ping'),btn=document.getElementById('hold'),ships=[],me=.3,was=false,pinged=-9,
-      still=matchMedia('(prefers-reduced-motion:reduce)'),paused=still.matches,seen=true,frame=0,last=0,clock=0;
+      still=matchMedia('(prefers-reduced-motion:reduce)'),paused=still.matches||kept(),seen=true,frame=0,last=0,clock=0;
+  function kept(){try{return localStorage.getItem('boats')==='off';}catch(e){return false;}}
+  function tell(){try{localStorage.setItem('boats',paused?'off':'on');}catch(e){}dispatchEvent(new CustomEvent('hold',{detail:paused}));}
   function el(n,at,to){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);to.appendChild(e);return e;}
   // a ship seen from above: tapered stern, pointed bow, bridge aft, then hatches or a tanker's deck pipe
   function ship(l,kind,to){
@@ -91,7 +93,7 @@
   function go(){cancelAnimationFrame(frame);if(!paused&&seen&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick);}btn.textContent=paused?'Set the ships sailing':'Pause the ships';}
 
   build();base=make(.1,.2,1,2);size();
-  btn.hidden=false;btn.addEventListener('click',function(){paused=!paused;go();});
+  btn.hidden=false;btn.addEventListener('click',function(){paused=!paused;go();tell();});
   document.addEventListener('visibilitychange',go);
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;go();}).observe(svg);
   still.addEventListener('change',function(){paused=still.matches;go();});go();
