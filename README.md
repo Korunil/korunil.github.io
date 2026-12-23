@@ -1,53 +1,30 @@
-# AK LAB | Engineering Intelligence
+# AK Lab
 
-**Applied Artificial Intelligence • Enterprise Engineering • Industrial Intelligence**
+Source for [korunil.github.io](https://korunil.github.io), the personal research site of Anil Kumar Korupoju, applied AI researcher and Senior Surveyor (R&D) at the Indian Register of Shipping.
 
-Welcome to my engineering portfolio.
+I build AI for safety-critical systems and test whether it deserves trust.
 
-I am **Anil Kumar Korupoju**, an Applied AI Engineer and Senior Surveyor specialising in Enterprise AI, Agentic AI, Knowledge Engineering, Maritime Intelligence, and Safety-Critical Industrial Systems.
+## Work
 
-## Portfolio
+- **[NAVISIGHT](https://korunil.github.io/projects/navisight/)**: self-supervised anomaly detection on 192 million AIS reports. *Ocean Engineering* 373, 129570. [Paper](https://doi.org/10.1016/j.oceaneng.2026.129570), [code](https://github.com/Korunil/navisight)
+- **[SCRE](https://korunil.github.io/projects/scre/)**: ship collision risk from AIS and weather, with three co-authors. *Ocean Engineering* 318, 120116. [Code](https://github.com/internirs/SCRE)
+- **[StackFix](https://korunil.github.io/projects/stackfix/)**: a debugging assistant with confidence-based routing. [Code](https://github.com/Korunil/stackfix)
+- **[ChatPDF](https://korunil.github.io/projects/chatpdf/)**: document answers with page citations. [Code](https://github.com/Korunil/chatpdf-rag)
 
-🌐 **Website:** https://korunil.github.io
+## Editing the site
 
-## Flagship Projects
+Plain HTML, CSS and JavaScript, with no build step. Push to `main` and GitHub Pages publishes it.
 
-### 🚀 NAVISIGHT
+| Path | What it holds |
+| --- | --- |
+| `index.html` | Home page, including the list of recent news |
+| `research/`, `assurance/`, `architecture/` | Section pages |
+| `projects/` | One folder per project |
+| `css/style.css` | All styling; colours are the variables at the top |
+| `js/track.js` | The interactive track check on the home page |
+| `js/site.js` | Day and night display |
+| `docs/` | CV, résumé and reviewer certificates |
 
-Self-supervised maritime intelligence platform for anomaly detection using transformer architectures trained on approximately 192 million AIS observations.
+To preview locally, run `python -m http.server` in this folder and open `http://localhost:8000`.
 
-### 🤖 StackFix
-
-Multi-Agent AI troubleshooting framework that combines autonomous reasoning, intelligent routing, and collaborative AI agents to solve complex engineering problems.
-
-### 📚 ChatPDF
-
-Enterprise Retrieval-Augmented Generation (RAG) platform providing citation-grounded engineering knowledge retrieval through semantic search and cross-encoder reranking.
-
-### 🚢 SCRE
-
-Ship Collision Risk Evaluation framework integrating AIS trajectories, weather intelligence, fuzzy logic, and deep learning for predictive maritime safety.
-
-## Research Areas
-
-* Enterprise Artificial Intelligence
-* Agentic AI Systems
-* Large Language Models
-* Retrieval-Augmented Generation
-* Transformer Architectures
-* Maritime Artificial Intelligence
-* Engineering Intelligence
-* Industrial Digital Transformation
-
-## Connect
-
-* 🌐 Portfolio: https://korunil.github.io
-* 💼 LinkedIn: https://linkedin.com/in/Anil-Korupoju
-* 💻 GitHub: https://github.com/Korunil
-* 🤗 Hugging Face: https://huggingface.co/korunil
-* 📖 Google Scholar: https://scholar.google.com/citations?user=ArDziAsAAAAJ
-
----
-
-**AK LAB**
-*Engineering Intelligence for the AI Era.*
+The Overpass typeface is included under the SIL Open Font License (`assets/fonts/OFL.txt`).
