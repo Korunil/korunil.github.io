@@ -15,98 +15,42 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
-<link rel="preload" href="assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>try{var m=localStorage.getItem('mode')}catch(e){}document.documentElement.dataset.mode=m||(matchMedia('(prefers-color-scheme:dark)').matches?'night':'day')</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anil Kumar Korupoju", "url": "https://korunil.github.io/", "image": "https://korunil.github.io/assets/profile.jpg", "jobTitle": "Senior Surveyor (R&D)", "worksFor": {"@type": "Organization", "name": "Indian Register of Shipping"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "IIT Kharagpur"}, {"@type": "CollegeOrUniversity", "name": "JNTU Hyderabad"}], "knowsAbout": ["Applied AI", "AI assurance", "Self-supervised learning", "Anomaly detection", "Retrieval-augmented generation", "Safety-critical systems"], "sameAs": ["https://linkedin.com/in/Anil-Korupoju", "https://github.com/Korunil", "https://huggingface.co/korunil", "https://scholar.google.com/citations?user=ArDziAsAAAAJ", "https://www.researchgate.net/profile/Anil-Kumar-Korupoju"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-<a class="brand" href="./">AK Lab</a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="research/">Research</a><a href="assurance/">Assurance</a><a href="architecture/">Architecture</a><a href="#about">About</a></nav>
-<button class="mode" type="button">Night display</button>
-</div></header>
+<header><div class="wrap"><a class="brand" href="./">Anil Kumar Korupoju</a><nav aria-label="Main"><a href="#work">Work</a><a href="research/">Research</a><a href="assurance/">Assurance</a><a href="about/">About</a><a href="docs/CV.pdf">CV</a></nav></div></header>
 <main id="main">
-<div class="wrap hero"><div>
-<h1>I build AI for safety-critical systems and test whether it deserves trust.</h1>
-<p class="lede">I’m Anil Kumar Korupoju, an applied AI researcher and Senior Surveyor in R&amp;D at the Indian Register of Shipping. I design models, and I also work on the other side of the table, where rules get written and someone has to decide whether a system is safe to rely on.</p>
-<p class="who">My latest model, NAVISIGHT, learns normal vessel behaviour from 192 million position reports. It was published in <cite>Ocean Engineering</cite> in November 2026, with open code.</p>
-<div class="acts"><a class="btn main" href="projects/navisight/">Read about NAVISIGHT</a><a class="btn" href="docs/CV.pdf">Open CV (PDF)</a></div>
-</div>
-<figure class="chart" id="demo" hidden>
-<svg id="map" viewBox="0 0 760 560" role="img" aria-label="Chart of a synthetic coast. Thirty normal vessel tracks run along a shipping lane from lower left to upper right, with one test vessel drawn over them.">
-<rect width="760" height="560" fill="var(--paper)"/>
-<path d="M0 0H650C640 70 590 92 566 138 540 190 486 190 452 232 420 272 372 262 330 296 280 330 200 318 150 344 100 366 50 350 0 372Z" fill="var(--shoal2)"/>
-<path d="M0 0H610C600 60 552 78 528 118 500 164 452 162 416 200 384 236 340 224 300 256 250 292 180 276 130 302 84 322 40 306 0 326Z" fill="var(--shoal)"/>
-<path d="M0 0H560C556 40 512 52 492 86 470 122 420 118 386 152 356 184 316 172 276 204 232 238 170 222 118 248 76 268 36 254 0 270Z" fill="var(--land)" stroke="var(--landline)" stroke-width="1.5"/>
-<path d="M760 560H640C650 520 700 508 712 470 720 444 744 440 760 432Z" fill="var(--shoal)"/><path d="M760 560H690C696 536 726 530 734 504 740 486 750 484 760 480Z" fill="var(--land)" stroke="var(--landline)" stroke-width="1.5"/>
-<g font-size="14" font-style="italic" fill="var(--soft)" text-anchor="middle"><text x="70" y="360">31</text><text x="150" y="372">38</text><text x="235" y="470">52</text><text x="330" y="505">64</text><text x="420" y="440">71</text><text x="505" y="470">83</text><text x="610" y="430">77</text><text x="690" y="345">69</text><text x="655" y="250">58</text><text x="560" y="215">46</text><text x="300" y="330">35</text><text x="205" y="515">57</text><text x="95" y="520">49</text><text x="720" y="180">44</text><text x="470" y="520">88</text></g>
-<g id="peers"></g><path id="trk" fill="none" stroke="var(--ink)" stroke-width="1.6"/><g id="flags"></g>
-<path id="ship" d="M0-13L6 8H-6Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
-<g fill="none" stroke="var(--ink)" stroke-width="1.5"><path d="M40 36H200M40 31V41M120 31V41M200 31V41"/></g><g font-size="15" fill="var(--ink)"><text x="40" y="60">0</text><text x="116" y="60">2</text><text x="172" y="60">4 miles</text></g>
-<rect x="4.5" y="4.5" width="751" height="551" fill="none" stroke="var(--paper)" stroke-width="9"/><rect x="9" y="9" width="742" height="542" fill="none" stroke="var(--ink)"/><rect x="12" y="3" width="46" height="6" fill="var(--paper)"/><rect x="58" y="3" width="46" height="6" fill="var(--ink)"/><rect x="104" y="3" width="46" height="6" fill="var(--paper)"/><rect x="150" y="3" width="46" height="6" fill="var(--ink)"/><rect x="196" y="3" width="46" height="6" fill="var(--paper)"/><rect x="242" y="3" width="46" height="6" fill="var(--ink)"/><rect x="288" y="3" width="46" height="6" fill="var(--paper)"/><rect x="334" y="3" width="46" height="6" fill="var(--ink)"/><rect x="380" y="3" width="46" height="6" fill="var(--paper)"/><rect x="426" y="3" width="46" height="6" fill="var(--ink)"/><rect x="472" y="3" width="46" height="6" fill="var(--paper)"/><rect x="518" y="3" width="46" height="6" fill="var(--ink)"/><rect x="564" y="3" width="46" height="6" fill="var(--paper)"/><rect x="610" y="3" width="46" height="6" fill="var(--ink)"/><rect x="656" y="3" width="46" height="6" fill="var(--paper)"/><rect x="702" y="3" width="46" height="6" fill="var(--ink)"/><rect x="12" y="551" width="46" height="6" fill="var(--paper)"/><rect x="58" y="551" width="46" height="6" fill="var(--ink)"/><rect x="104" y="551" width="46" height="6" fill="var(--paper)"/><rect x="150" y="551" width="46" height="6" fill="var(--ink)"/><rect x="196" y="551" width="46" height="6" fill="var(--paper)"/><rect x="242" y="551" width="46" height="6" fill="var(--ink)"/><rect x="288" y="551" width="46" height="6" fill="var(--paper)"/><rect x="334" y="551" width="46" height="6" fill="var(--ink)"/><rect x="380" y="551" width="46" height="6" fill="var(--paper)"/><rect x="426" y="551" width="46" height="6" fill="var(--ink)"/><rect x="472" y="551" width="46" height="6" fill="var(--paper)"/><rect x="518" y="551" width="46" height="6" fill="var(--ink)"/><rect x="564" y="551" width="46" height="6" fill="var(--paper)"/><rect x="610" y="551" width="46" height="6" fill="var(--ink)"/><rect x="656" y="551" width="46" height="6" fill="var(--paper)"/><rect x="702" y="551" width="46" height="6" fill="var(--ink)"/><rect x="3" y="12.0" width="6" height="44.7" fill="var(--paper)"/><rect x="3" y="56.7" width="6" height="44.7" fill="var(--ink)"/><rect x="3" y="101.4" width="6" height="44.7" fill="var(--paper)"/><rect x="3" y="146.1" width="6" height="44.7" fill="var(--ink)"/><rect x="3" y="190.8" width="6" height="44.7" fill="var(--paper)"/><rect x="3" y="235.5" width="6" height="44.7" fill="var(--ink)"/><rect x="3" y="280.2" width="6" height="44.7" fill="var(--paper)"/><rect x="3" y="324.9" width="6" height="44.7" fill="var(--ink)"/><rect x="3" y="369.6" width="6" height="44.7" fill="var(--paper)"/><rect x="3" y="414.3" width="6" height="44.7" fill="var(--ink)"/><rect x="3" y="459.0" width="6" height="44.7" fill="var(--paper)"/><rect x="3" y="503.7" width="6" height="44.7" fill="var(--ink)"/><rect x="751" y="12.0" width="6" height="44.7" fill="var(--paper)"/><rect x="751" y="56.7" width="6" height="44.7" fill="var(--ink)"/><rect x="751" y="101.4" width="6" height="44.7" fill="var(--paper)"/><rect x="751" y="146.1" width="6" height="44.7" fill="var(--ink)"/><rect x="751" y="190.8" width="6" height="44.7" fill="var(--paper)"/><rect x="751" y="235.5" width="6" height="44.7" fill="var(--ink)"/><rect x="751" y="280.2" width="6" height="44.7" fill="var(--paper)"/><rect x="751" y="324.9" width="6" height="44.7" fill="var(--ink)"/><rect x="751" y="369.6" width="6" height="44.7" fill="var(--paper)"/><rect x="751" y="414.3" width="6" height="44.7" fill="var(--ink)"/><rect x="751" y="459.0" width="6" height="44.7" fill="var(--paper)"/><rect x="751" y="503.7" width="6" height="44.7" fill="var(--ink)"/>
-</svg>
-<fieldset class="pick"><legend>Tamper with this vessel’s track</legend>
-<label><input type="radio" name="kind" value="normal"><span>Leave it alone</span></label>
-<label><input type="radio" name="kind" value="drift" checked><span>Position drift</span></label>
-<label><input type="radio" name="kind" value="loiter"><span>Loitering</span></label>
-<label><input type="radio" name="kind" value="creep"><span>Coastal creep</span></label></fieldset>
-<div class="sev" id="sevrow"><label for="sev">How strong</label><input id="sev" type="range" min="5" max="100" value="65"></div>
-<div class="checks">
-<div><b>Do its own reports agree?</b><output id="o1"></output><svg viewBox="0 0 300 42" aria-hidden="true"><g id="z1"></g></svg></div>
-<div><b>Does it move like its peers?</b><output id="o2"></output><svg viewBox="0 0 300 42" aria-hidden="true"><g id="z2"></g></svg></div></div>
-<p class="say" id="say" aria-live="polite"></p>
-<p class="note">Synthetic coast and traffic, checked live in your browser. The dashed line is each check’s alarm limit, set from normal traffic. It illustrates the idea behind NAVISIGHT and is not the published model.</p>
-</figure><noscript><p>The interactive chart needs JavaScript. The rest of the page works without it.</p></noscript></div>
-<section class="sec" id=work><div class="wrap"><div><h2>Work</h2><p>Published research and open-source systems you can run.</p></div><div class="stack">
-<div class="lead"><h3><a href="projects/navisight/">NAVISIGHT: finding anomalies nobody has labelled</a></h3>
-<p>There is no reliable list of past AIS spoofing or loitering to train on. So NAVISIGHT learns what normal looks like instead, using a masked transformer, and flags vessels that depart from their peers. I designed the architecture and wrote the paper as sole author.</p>
-<div class="plot"><p><strong>How well each method ranks tampered tracks above untouched ones</strong> (AUROC; the centre line, 0.5, is a coin toss)</p>
-<div class="row us"><span>NAVISIGHT, peer comparison</span><i style="--v:0.9309"><b>0.93</b></i></div><div class="row us"><span>NAVISIGHT, reconstruction</span><i style="--v:0.8737"><b>0.87</b></i></div>
-<p class="g">Reference detectors, run on a separate benchmark</p>
-<div class="row "><span>Isolation Forest</span><i style="--v:0.6252"><b>0.63</b></i></div><div class="row "><span>LSTM autoencoder</span><i style="--v:0.5617"><b>0.56</b></i></div><div class="row "><span>Local Outlier Factor</span><i style="--v:0.5431"><b>0.54</b></i></div><div class="row "><span>One-Class SVM</span><i style="--v:0.5007"><b>0.50</b></i></div></div>
-<p>A good ranking score is not the same as a good alarm. <a href="projects/navisight/#limits">See what these numbers leave out</a>.</p></div>
-<ul class="others">
-<li><div><h3><a href="projects/scre/">SCRE</a></h3><p class="m">Published 2025, with three co-authors</p></div><p>Scores ship collision risk from vessel tracks and weather. Fuzzy logic encodes expert judgement, and a transformer learns to predict the result.</p></li>
-<li><div><h3><a href="projects/stackfix/">StackFix</a></h3><p class="m">Open source</p></div><p>A debugging assistant over 1.1 million Stack Overflow answers. It estimates its own confidence and searches the web when the local evidence is weak.</p></li>
-<li><div><h3><a href="projects/chatpdf/">ChatPDF</a></h3><p class="m">Open source</p></div><p>Answers questions about technical PDFs with page-level citations, running on open-weight models.</p></li>
-</ul>
-</div></div></section>
-<section class="sec tint"><div class="wrap"><div><h2>Trust in AI</h2></div><div class="stack">
-<p>Most of my career has been spent where a wrong answer has physical consequences: ship structures, fatigue, safety rules. That shaped how I judge models. I want to know where the data came from, what the system was tested on, what it misses, and who finds out when it drifts.</p>
-<p>I have argued in the trade press that <a href="https://splash247.com/most-maritime-ai-failures-will-be-data-failures-not-algorithmic/">most maritime AI failures will be data failures</a> and that <a href="https://cyprusshippingnews.com/2026/04/06/why-ai-in-maritime-safety-requires-class-discipline-2/">AI in safety roles needs independent assurance</a>. The questions apply just as well outside shipping.</p>
-<p><a href="assurance/">How I assess an AI system, applied to my own</a></p>
-</div></div></section>
-<section class="sec"><div class="wrap"><div><h2>Recent</h2></div><div class="stack">
-<ul class="log">
-<li><time datetime="2026-12">December 2026</time><div>Reviewed for the <cite>Journal of Ocean Engineering and Science</cite>. <a href="docs/Certificate_JOES_Recognised.pdf">Certificate</a></div></li>
-<li><time datetime="2026-11-30">30 November 2026</time><div>Smart Maritime Network covered the open-source release of NAVISIGHT. <a href="https://smartmaritimenetwork.com/2026/11/30/maritime-ais-anomaly-detection-framework-open-sourced/">Read the article</a></div></li>
-<li><time datetime="2026-11-28">28 November 2026</time><div>NAVISIGHT published online in <cite>Ocean Engineering</cite>. <a href="https://doi.org/10.1016/j.oceaneng.2026.129570">Read the paper</a></div></li>
-<li><time datetime="2026-03-25">25 March 2026</time><div>Splash247 quoted my argument that accountability for AI stays with the operator. <a href="https://splash247.com/perplexity-and-shipping/">Read the article</a></div></li>
-<li><time datetime="2026-03-18">18 March 2026</time><div>Splash247 published my piece on data failures in maritime AI. <a href="https://splash247.com/most-maritime-ai-failures-will-be-data-failures-not-algorithmic/">Read it</a></div></li></ul>
-</div></div></section>
-<section class="sec"><div class="wrap"><div><h2>Standards work</h2><p>Rules are how safety evidence becomes a decision.</p></div><div class="stack">
-<div class="scroll"><table class="fold"><thead><tr><th scope="col">Body</th><th scope="col">What I did</th></tr></thead><tbody><tr><th scope="row">International Maritime Organization</th><td>Authored submissions SSE 10/17 and SDC 10/14, and contributed to the Code on Alerts and Indicators, 2025 (Resolution A.1204(34)).</td></tr><tr><th scope="row">IACS</th><td>Managed a Safety Panel project team. Contributed to fatigue assessment in the Common Structural Rules.</td></tr><tr><th scope="row">ISSC</th><td>Member of the 2028 Committee V.7, Structural Assessment During Operations.</td></tr><tr><th scope="row">MARIN</th><td>Participant in the WiSP3 joint project on wind-assisted ship propulsion.</td></tr></tbody></table></div>
-</div></div></section>
-<section class="sec" id=about><div class="wrap"><div><h2>About</h2></div><div class="stack">
-<div class="me"><img src="assets/profile.jpg" width="400" height="400" alt="Anil Kumar Korupoju"><div>
-<p>I trained as a structural engineer, with an M.Tech from IIT Kharagpur, and joined the research division of the Indian Register of Shipping in 2012. I started with fatigue and finite element models. Machine learning came in as a better way to answer some of the same questions, then became the work itself.</p>
-<p>At IRS I helped build a tool that uses BERT, BART and T5 to turn external finite element reports into the format our reviewers need. AK Lab is where I pursue research of my own.</p>
-<p>I hold IBM AI Engineering and Google Advanced Data Analytics certificates, and I’m a lead auditor for ISO 9001 and ISO 27001.</p></div></div>
-<h3>Tools I work in</h3><dl class="facts"><dt>Models</dt><dd>PyTorch, TensorFlow, Transformers, masked autoencoders, SAINT</dd><dt>Retrieval and language</dt><dd>LangChain, FAISS, HNSW, BM25, cross-encoder reranking, Mistral, Llama</dd><dt>Data and delivery</dt><dd>Polars, pandas, Parquet, Docker, Git, Google Cloud, Streamlit, Chainlit</dd><dt>Engineering</dt><dd>Abaqus, ANSYS, HyperMesh, Patran/Nastran, MATLAB</dd></dl>
-</div></div></section>
-<section class="sec tint"><div class="wrap"><div><h2>Contact</h2></div><div class="stack">
-<p>I’m glad to hear from people working on AI for systems where mistakes are costly: research collaborations, model evaluation, assurance, or a question about the code.</p>
-<div class="acts"><a class="btn main" href="mailto:anil.korupoju@outlook.com">Email me</a><a class="btn" href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a class="btn" href="docs/Resume.pdf">Résumé (PDF)</a><a class="btn" href="docs/CV.pdf">Full CV (PDF)</a></div>
-</div></div></section>
-
+<div class="wrap title"><h1>I build AI for safety-critical systems and test whether it deserves trust.</h1></div>
+<figure class="traffic" aria-label="Interactive drawing of ship traffic">
+<svg id="sea"><g id="lanes" fill="none" stroke="var(--water)" stroke-width="1" opacity=".34"></g><path id="mine" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path id="odd" fill="none" stroke="var(--mark)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="grip" role="slider" tabindex="0" aria-label="Move this ship away from the traffic" aria-orientation="vertical" aria-valuemin="-50" aria-valuemax="60"><circle r="28" fill="transparent"/><circle class="ring" r="11" fill="var(--paper)" stroke="currentColor" stroke-width="2.2"/><path d="M-4-1.8L0-5.6 4-1.8M-4 1.8L0 5.6 4 1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></g></svg>
+<figcaption class="wrap"><p id="say" role="status"></p><p>Drag the ship back into the traffic. My model NAVISIGHT works on this idea: learn how ships normally move, then notice the one that doesn’t. These tracks are synthetic, and the comparison runs in your browser.</p></figcaption>
+</figure>
+<section class="sec"><h2>Who I am</h2><div class="flow">
+<p>I’m an applied AI researcher, and a Senior Surveyor in R&amp;D at the Indian Register of Shipping. I design models. I also work where safety rules get written, and where someone has to decide whether a system can be relied on.</p><p class="acts"><a href="about/">More about me</a><a href="docs/CV.pdf">CV (PDF)</a></p>
+</div></section>
+<section class="sec" id=work><h2>Work</h2><div class="flow">
+<ul class="work"><li><a href="projects/navisight/"><strong>NAVISIGHT</strong><span>2026</span><p>Finds unusual ship behaviour without labelled examples. Trained on 192 million position reports and published in <cite>Ocean Engineering</cite>.</p></a></li><li><a href="projects/fides/"><strong>FIDES</strong><span>2026</span><p>Identifies ships from camera images with a multimodal language model, and gives reasons an operator can check and correct.</p></a></li><li><a href="projects/marivision/"><strong>MARIVISION</strong><span>2026</span><p>Finds small objects in the water, such as buoys and debris, in video taken at sea.</p></a></li><li><a href="projects/scre/"><strong>SCRE</strong><span>2025</span><p>Scores collision risk from ship tracks and weather. Published in <cite>Ocean Engineering</cite> with three co-authors.</p></a></li><li><a href="projects/stackfix/"><strong>StackFix</strong><span>2026</span><p>A debugging assistant that searches the web when its own evidence is weak.</p></a></li><li><a href="projects/chatpdf/"><strong>ChatPDF</strong><span>2026</span><p>Answers questions about technical documents and cites the page.</p></a></li></ul>
+</div></section>
+<section class="sec"><h2>Trust</h2><div class="flow">
+<p>I’ve spent my career where a wrong answer has physical consequences. So I ask of any model what I would ask of a ship: what was it tested on, what does it miss, and who finds out when it changes?</p><p class="acts"><a href="assurance/">Eight questions, answered for my own model</a></p>
+</div></section>
+<section class="sec"><h2>Recent</h2><div class="flow">
+<ul class="rows">
+<li><time datetime="2026-11-30">30 Nov 2026</time><span>NAVISIGHT covered by <a href="https://smartmaritimenetwork.com/2026/11/30/maritime-ais-anomaly-detection-framework-open-sourced/">Smart Maritime Network</a></span></li>
+<li><time datetime="2026-11-28">28 Nov 2026</time><span>NAVISIGHT published in <a href="https://doi.org/10.1016/j.oceaneng.2026.129570"><cite>Ocean Engineering</cite></a></span></li>
+<li><time datetime="2026-04-06">6 Apr 2026</time><span><a href="https://cyprusshippingnews.com/2026/04/06/why-ai-in-maritime-safety-requires-class-discipline-2/">Why AI in maritime safety requires class discipline</a>, Cyprus Shipping News</span></li>
+<li><time datetime="2026-03-18">18 Mar 2026</time><span><a href="https://splash247.com/most-maritime-ai-failures-will-be-data-failures-not-algorithmic/">Most maritime AI failures will be data failures</a>, Splash247</span></li></ul>
+<p class="acts"><a href="research/">All papers and articles</a></p>
+</div></section>
+<section class="sec" id=contact><h2>Contact</h2><div class="flow">
+<p><a class="mail" href="mailto:anil.korupoju@outlook.com">anil.korupoju@outlook.com</a></p>
+</div></section>
 </main>
-<footer><div class="wrap">
-<span>AK Lab is the personal research lab of Anil Kumar Korupoju, Mumbai.</span>
-<span class="links"><a href="mailto:anil.korupoju@outlook.com">Email</a><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span>
-</div></footer>
-<script src="js/site.js"></script>
-<script src="js/track.js"></script>
+<footer><div class="wrap"><span>AK Lab, my personal research lab. Mumbai.</span><span class="links"><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span></div></footer>
+<script src="js/traffic.js"></script>
 </body>
 </html>

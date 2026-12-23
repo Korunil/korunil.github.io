@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARIVISION | Small object detection at sea</title>
+<meta name="description" content="A detector for buoys, debris and small craft in maritime video, with the record of every test, including the ones that failed.">
+<link rel="canonical" href="https://korunil.github.io/projects/marivision/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MARIVISION | Small object detection at sea">
+<meta property="og:description" content="A detector for buoys, debris and small craft in maritime video, with the record of every test, including the ones that failed.">
+<meta property="og:url" content="https://korunil.github.io/projects/marivision/">
+<meta property="og:image" content="https://korunil.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="../../">Anil Kumar Korupoju</a><nav aria-label="Main"><a href="../../#work" aria-current=page>Work</a><a href="../../research/">Research</a><a href="../../assurance/">Assurance</a><a href="../../about/">About</a><a href="../../docs/CV.pdf">CV</a></nav></div></header>
+<main id="main">
+<div class="wrap title"><h1>MARIVISION finds small things in the water</h1><div class="intro"><p>A detector for buoys, small craft, debris and seabirds in video taken at sea. They are small in the frame and easily lost.</p><div class=acts><a href="https://github.com/Korunil/marivision">View the code and experiment records</a></div></div></div>
+<section class="sec"><h2>The problem</h2><div class="flow">
+<p>Most detectors shrink each video frame before looking at it. At sea that can erase exactly what matters: a buoy or a piece of debris near the horizon. The usual fixes sound sensible, so I tested them one at a time.</p>
+</div></section>
+<section class="sec"><h2>Six ideas, tested in turn</h2><div class="flow">
+<p>I wrote down what would count as success before running each test. Most of the ideas failed.</p><dl class="qa"><div><dt>Use the horizon and box geometry</dt><dd>Not supported.</dd></div><div><dt>Use neighbouring frames</dt><dd>Not supported.</dd></div><div><dt>Look closer when detecting</dt><dd>More objects found, but no gain in accuracy.</dd></div><div><dt>Correct the class afterwards</dt><dd>Not supported.</dd></div><div><dt>Train on close-up windows</dt><dd>More objects found, then confused with one another.</dd></div><div><dt>Train on close-ups with a stronger backbone</dt><dd>Supported. This became MARIVISION.</dd></div></dl>
+</div></section>
+<section class="sec"><h2>Results</h2><div class="flow">
+<p>Accuracy on 18 unseen videos from the SeaClips benchmark, as mAP@0.3 in percent, averaged over three training runs.</p><dl class="facts"><div><dt>MARIVISION</dt><dd>38.16 ± 1.41</dd></div><div><dt>Same model, full frame only</dt><dd>23.78 ± 2.78</dd></div><div><dt>TransVOD++ Swin-B</dt><dd>31.95 ± 3.28, published</dd></div><div><dt>Deformable DETR ResNet-50</dt><dd>22.86 ± 0.91, published</dd></div></dl><p>The gain over the ResNet-50 baseline is statistically significant. The gain over TransVOD++ is not, once corrected for multiple comparisons. The published figures also come from a different pipeline.</p>
+</div></section>
+<section class="sec"><h2>Limits</h2><div class="flow">
+<p>It looks at each frame 17 times, which takes about two seconds on an RTX 3060. That is too slow for live use. Simulated rain cuts its accuracy by 42%, a larger drop than the published Swin-B models show. It has been tested on one benchmark.</p>
+</div></section>
+<section class="sec"><h2>Setup</h2><div class="flow">
+<dl class="facts"><div><dt>Detector</dt><dd>Deformable DETR with a ConvNeXt-B backbone</dd></div><div><dt>Hardware</dt><dd>One RTX 3060 with 12 GB</dd></div><div><dt>Records</dt><dd>Every hypothesis, criterion and outcome is in the repository</dd></div><div><dt>Development</dt><dd>Built with help from generative AI tools, as stated in the repository</dd></div><div><dt>Licence</dt><dd>Apache 2.0. No SeaClips data or weights are included.</dd></div></dl>
+</div></section>
+</main>
+<footer><div class="wrap"><span>AK Lab, my personal research lab. Mumbai.</span><span class="links"><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span></div></footer>
+</body>
+</html>

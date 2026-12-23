@@ -15,40 +15,33 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.png">
-<link rel="preload" href="../../assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/style.css">
-<script>try{var m=localStorage.getItem('mode')}catch(e){}document.documentElement.dataset.mode=m||(matchMedia('(prefers-color-scheme:dark)').matches?'night':'day')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-<a class="brand" href="../../">AK Lab</a>
-<nav aria-label="Main"><a href="../../#work" aria-current=page>Work</a><a href="../../research/">Research</a><a href="../../assurance/">Assurance</a><a href="../../architecture/">Architecture</a><a href="../../#about">About</a></nav>
-<button class="mode" type="button">Night display</button>
-</div></header>
+<header><div class="wrap"><a class="brand" href="../../">Anil Kumar Korupoju</a><nav aria-label="Main"><a href="../../#work" aria-current=page>Work</a><a href="../../research/">Research</a><a href="../../assurance/">Assurance</a><a href="../../about/">About</a><a href="../../docs/CV.pdf">CV</a></nav></div></header>
 <main id="main">
-<div class="wrap page"><h1>ChatPDF answers from your documents and shows the page</h1><p class="lede">A question-answering assistant for technical PDFs. It runs on open-weight models on your own hardware and cites the page behind each answer.</p><div class=acts><a class="btn main" href="https://github.com/Korunil/chatpdf-rag">View the code</a></div></div>
-<section class="sec"><div class="wrap"><div><h2>The problem</h2></div><div class="stack">
+<div class="wrap title"><h1>ChatPDF answers from your documents and shows the page</h1><div class="intro"><p>A question-answering assistant for technical PDFs. It runs on open-weight models on your own hardware and cites the page behind each answer.</p><div class=acts><a href="https://github.com/Korunil/chatpdf-rag">View the code</a></div></div></div>
+<section class="sec"><h2>The problem</h2><div class="flow">
 <p>Engineers spend a lot of time looking for one clause in a long rulebook. A chatbot that paraphrases from memory makes that worse, because a plausible wrong clause is harder to spot than no answer. The page number matters as much as the answer.</p>
-</div></div></section>
-<section class="sec"><div class="wrap"><div><h2>How it works</h2></div><div class="stack">
+</div></section>
+<section class="sec"><h2>How it works</h2><div class="flow">
 <ol class="steps"><li><div><b>Read the PDFs</b>Up to five files are split into passages that keep their page numbers.</div></li><li><div><b>Find and rerank</b>FAISS retrieves candidate passages, and a cross-encoder puts the most relevant ones first.</div></li><li><div><b>Pick a source</b>In PDF mode it answers strictly from the documents. Internet mode uses web search, and Auto chooses between them.</div></li><li><div><b>Answer with citations</b>The model writes from the retrieved passages, with numbered citations and page references.</div></li></ol>
-</div></div></section>
-<section class="sec"><div class="wrap"><div><h2>See it run</h2></div><div class="stack">
+</div></section>
+<section class="sec"><h2>See it run</h2><div class="flow">
 <video controls preload="none" width="1280" height="720" poster="../../assets/img/chatpdf-rag-poster.jpg"><source src="https://raw.githubusercontent.com/Korunil/chatpdf-rag/main/assets/demo-quick.mp4" type="video/mp4"></video><div class="pair"><figure class="crop"><img src="../../assets/img/chatpdf-answer.webp" width="404" height="872" loading="lazy" alt="ChatPDF answering a question about underwater radiated noise with citations to pages 6 and 17 of an IMO circular."><figcaption>Answering from an IMO circular, with page citations.</figcaption></figure><figure class="crop"><img src="../../assets/img/chatpdf-modes.webp" width="403" height="872" loading="lazy" alt="ChatPDF asking the user to choose PDF, Internet or Auto mode."><figcaption>Choosing where answers may come from.</figcaption></figure></div>
-</div></div></section>
-<section class="sec tint"><div class="wrap"><div><h2>Limits</h2></div><div class="stack">
+</div></section>
+<section class="sec"><h2>Limits</h2><div class="flow">
 <p>Citations show where an answer came from, but they don’t prove it was read correctly. I have not yet measured answer accuracy on a fixed question set. Web answers are only as good as the search results.</p>
-</div></div></section>
-<section class="sec"><div class="wrap"><div><h2>Setup</h2></div><div class="stack">
-<dl class="facts"><dt>Models</dt><dd>Mistral 7B or Llama 3 8B, quantised by default</dd><dt>Embeddings</dt><dd>Four options, from MiniLM to E5 large</dd><dt>Reranker</dt><dd>BGE reranker base</dd><dt>Web search</dt><dd>DuckDuckGo</dd><dt>Interface</dt><dd>Chainlit</dd><dt>Licence</dt><dd>Apache 2.0</dd></dl>
-</div></div></section>
-
+</div></section>
+<section class="sec"><h2>A design choice</h2><div class="flow">
+<p><strong>The page number travels all the way through.</strong> It is attached when the file is read and kept until the answer, so you can open the source and check.</p><p>Reranking runs on the CPU to leave the GPU free for the language model, which adds a delay.</p>
+</div></section>
+<section class="sec"><h2>Setup</h2><div class="flow">
+<dl class="facts"><div><dt>Models</dt><dd>Mistral 7B or Llama 3 8B, quantised by default</dd></div><div><dt>Embeddings</dt><dd>Four options, from MiniLM to E5 large</dd></div><div><dt>Reranker</dt><dd>BGE reranker base</dd></div><div><dt>Web search</dt><dd>DuckDuckGo</dd></div><div><dt>Interface</dt><dd>Chainlit</dd></div><div><dt>Licence</dt><dd>Apache 2.0</dd></div></dl>
+</div></section>
 </main>
-<footer><div class="wrap">
-<span>AK Lab is the personal research lab of Anil Kumar Korupoju, Mumbai.</span>
-<span class="links"><a href="mailto:anil.korupoju@outlook.com">Email</a><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span>
-</div></footer>
-<script src="../../js/site.js"></script>
+<footer><div class="wrap"><span>AK Lab, my personal research lab. Mumbai.</span><span class="links"><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span></div></footer>
 </body>
 </html>

@@ -15,37 +15,30 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.png">
-<link rel="preload" href="../../assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/style.css">
-<script>try{var m=localStorage.getItem('mode')}catch(e){}document.documentElement.dataset.mode=m||(matchMedia('(prefers-color-scheme:dark)').matches?'night':'day')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-<a class="brand" href="../../">AK Lab</a>
-<nav aria-label="Main"><a href="../../#work" aria-current=page>Work</a><a href="../../research/">Research</a><a href="../../assurance/">Assurance</a><a href="../../architecture/">Architecture</a><a href="../../#about">About</a></nav>
-<button class="mode" type="button">Night display</button>
-</div></header>
+<header><div class="wrap"><a class="brand" href="../../">Anil Kumar Korupoju</a><nav aria-label="Main"><a href="../../#work" aria-current=page>Work</a><a href="../../research/">Research</a><a href="../../assurance/">Assurance</a><a href="../../about/">About</a><a href="../../docs/CV.pdf">CV</a></nav></div></header>
 <main id="main">
-<div class="wrap page"><h1>SCRE scores collision risk with the weather taken into account</h1><p class="lede">Ship Collision Risk Evaluation combines vessel tracks, weather and expert judgement, then trains a transformer to predict the result.</p><div class=acts><a class="btn main" href="https://www.sciencedirect.com/science/article/pii/S0029801824034541">Read the paper</a><a class="btn" href="https://github.com/internirs/SCRE">View the code</a></div></div>
-<section class="sec"><div class="wrap"><div><h2>The problem</h2></div><div class="stack">
+<div class="wrap title"><h1>SCRE scores collision risk with the weather taken into account</h1><div class="intro"><p>Ship Collision Risk Evaluation combines vessel tracks, weather and expert judgement, then trains a transformer to predict the result.</p><div class=acts><a href="https://www.sciencedirect.com/science/article/pii/S0029801824034541">Read the paper</a><a href="https://github.com/internirs/SCRE">View the code</a></div></div></div>
+<section class="sec"><h2>The problem</h2><div class="flow">
 <p>Collision risk is usually worked out from geometry: how close two ships will pass, and how soon. Those formulas ignore wind, gusts and visibility, which change how much room a ship really needs. Experts allow for this by judgement, which is hard to apply consistently across thousands of encounters.</p>
-</div></div></section>
-<section class="sec"><div class="wrap"><div><h2>How it works</h2></div><div class="stack">
+</div></section>
+<section class="sec"><h2>How it works</h2><div class="flow">
 <ol class="steps"><li><div><b>Clean the tracks</b>AIS data from Piraeus is checked for quality and filtered to moving vessels.</div></li><li><div><b>Score the geometry</b>A basic collision risk index is computed for every pair of ships from their positions, speeds and courses.</div></li><li><div><b>Score the conditions</b>Three-hourly weather is interpolated to each ship’s position and time, giving an environmental factor for both ships.</div></li><li><div><b>Combine them with fuzzy logic</b>Rules merge the two into one index. Each rule can be read and challenged by a person.</div></li><li><div><b>Learn to predict it</b>SAINT, a transformer for tabular data, learns to estimate the combined index directly. It was compared with SVM, RVM and MLP models.</div></li></ol>
-</div></div></section>
-<section class="sec tint"><div class="wrap"><div><h2>Limits</h2></div><div class="stack">
+</div></section>
+<section class="sec"><h2>Limits</h2><div class="flow">
 <p>There is no measured “true” collision risk to learn from. The model learns to reproduce an index built from formulas and rules, so it can only be as sound as they are. The study covers one region and has not been tested on a ship’s bridge.</p>
-</div></div></section>
-<section class="sec"><div class="wrap"><div><h2>Credit</h2></div><div class="stack">
+</div></section>
+<section class="sec"><h2>A design choice</h2><div class="flow">
+<p><strong>The expert rules stay readable.</strong> The fuzzy layer states its reasoning as rules a navigator can dispute. The neural model learns from that output instead of replacing it.</p><p>The price is that the model inherits any flaw in the rules.</p>
+</div></section>
+<section class="sec"><h2>Credit</h2><div class="flow">
 <p>Joint work by Anil Kumar Korupoju, Veer Kapadia, Arun Shankar Vilwathilakam and Asokendu Samanta. The published notebooks let you reproduce each stage, and the code is licensed under GPL 3.0.</p><p>Korupoju, A. K., Kapadia, V., Vilwathilakam, A. S., Samanta, A. Ship Collision Risk Evaluation using AIS and weather data through fuzzy logic and deep learning. <cite>Ocean Engineering</cite> 318 (2025), 120116.</p>
-</div></div></section>
-
+</div></section>
 </main>
-<footer><div class="wrap">
-<span>AK Lab is the personal research lab of Anil Kumar Korupoju, Mumbai.</span>
-<span class="links"><a href="mailto:anil.korupoju@outlook.com">Email</a><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span>
-</div></footer>
-<script src="../../js/site.js"></script>
+<footer><div class="wrap"><span>AK Lab, my personal research lab. Mumbai.</span><span class="links"><a href="https://linkedin.com/in/Anil-Korupoju">LinkedIn</a><a href="https://github.com/Korunil">GitHub</a><a href="https://scholar.google.com/citations?user=ArDziAsAAAAJ">Google Scholar</a><a href="https://huggingface.co/korunil">Hugging Face</a></span></div></footer>
 </body>
 </html>
